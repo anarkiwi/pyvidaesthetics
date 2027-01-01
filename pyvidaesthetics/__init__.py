@@ -58,7 +58,7 @@ from pyvidaesthetics.surprisal import (
 )
 from pyvidaesthetics.sync import SyncResult, av_correlation
 
-__version__ = "0.4.0"
+__version__ = "0.5.1"
 
 __all__ = [
     "Section",

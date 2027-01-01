@@ -66,3 +66,44 @@ repeats to assess diversity, novelty, coverage, repeat error and identification.
 `repeat_priority` ranks isolated rows or disagreements between two observations.
 `repeat_errors` compares revisiting selected rows against uniform selection
 and revisiting all rows, using a held-out fourth observation.
+
+## Stimulus and response
+
+`pyvidaesthetics.stimulus.Stimulus(seed, width, height)` supplies indexed
+RGB frames, affine motion and per-pixel displacement to the next frame.
+Flow at a cut is undefined. `Coverage` controls the motion and colour ranges.
+Specify `structured` and `phase` for a repeating chart or `repeat_shot`
+to repeat a chosen noise shot. Include the complete `key()` in cache keys.
+The `float32-v1` renderer changes the random sequences and sampled pixels
+from earlier Syncsummoner renders. Retain original frames for old experiments.
+
+`matched.matched_change` compares output changes with controls nearest in
+source motion. Give frame indices and eligible control indices on the same
+timeline. The residual and robust spread share the output units. Set
+`quantum` to the measurement resolution. `matched.tail_p` computes empirical
+mid-p values, and `fisher_z_log` combines log probabilities while discounting
+lag-one serial correlation.
+
+`response.differences` compares each step with its settled half-interval.
+Pass (differences, parameter IDs) pairs to `response.lag_scores` to get
+the parameter IDs, z scores and counts per lag. Row zero pools all steps.
+`response.moving` takes the critical value and landing lags explicitly.
+`settling.holds` estimates observation lengths for correlated source motion.
+`fitting` provides response curves, replicate noise estimates, hysteresis,
+interaction scores and principal response analysis.
+
+## Prediction and audio alignment
+
+With the `forecast` extra, pass a float32 array shaped (frames, spans,
+signals) to `horizons.examples`. The first span is the one-frame change,
+and the first two signals are source and output. Mark gaps with NaN.
+The horizon counts frames. The source at the endpoint and optional planned
+control states must be available at the forecast origin. Fit `Direct`
+only on training traces. `adaptive` switches by cumulative absolute error
+only after a target resolves and resets at each gap.
+
+`temporal_audio.audio_report(audio, times, bits)` aligns frame surprise
+with `audio.AudioFeatures`. Supply increasing presentation times in seconds
+and one value per supplied frame. NaNs mark missing scores. Beat, bar and
+phrase windows are half open. Circular shifts and whole-phrase permutations
+provide descriptive controls for beat-level correlations.
