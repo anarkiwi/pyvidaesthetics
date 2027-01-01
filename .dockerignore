@@ -1,0 +1,7 @@
+*
+!LICENSE*
+!README.md
+!pyproject.toml
+!pyvidaesthetics
+!tests
+**/__pycache__
