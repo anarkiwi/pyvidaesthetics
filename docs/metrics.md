@@ -39,3 +39,30 @@ Version 0.4 uses float32 measurement arrays, including temporal changes and
 prediction outputs. Keep historical profiles labelled with their original
 analyzer version. Replay source data before comparing measurements across
 versions. Syncsummoner retains hardware policy, take acceptance and planning.
+
+## Rhythm
+
+`pyvidaesthetics.audio.analyze_audio(samples, sr, rng=rng)` takes a mono
+float32 array, sample rate in Hz and a NumPy random generator. Beat and
+downbeat times use seconds. Tempo uses BPM. The onset envelope and tempo
+curve share the frame grid in `times`, with one surprisal value per beat in
+`onset_ic`. Pass optional `bands` shaped (channels, samples) to retain
+sample-aligned envelopes. The default result has zero envelope channels.
+
+`band_spectrogram` uses left-aligned Hann windows and pools magnitudes into
+geometric bands before log compression. Short inputs receive one padded
+window. Positive spectral flux supplies onsets unless a librosa-compatible
+`backend` is supplied. The beat tracker uses an autocorrelation tempo prior
+and dynamic programming. Meter defaults to four. Beats in silence or very
+short recordings are fallback estimates. Use `phrases` with sections,
+downbeats and a bar count to subdivide labelled spans.
+
+## Response exploration
+
+Supply rows of responses with matching feature columns in the same units.
+`pyvidaesthetics.exploration.farthest_first` selects predicted rows by
+distance from calibration and previous selections. `score` uses independent
+repeats to assess diversity, novelty, coverage, repeat error and identification.
+`repeat_priority` ranks isolated rows or disagreements between two observations.
+`repeat_errors` compares revisiting selected rows against uniform selection
+and revisiting all rows, using a held-out fourth observation.

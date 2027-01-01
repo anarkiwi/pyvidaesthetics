@@ -3,6 +3,8 @@
 Perceptual video and audio analysis for Python 3.12+ on Linux. Includes
 flash screening, clip descriptors, spatial and temporal metrics, motion,
 colour difference, audio-visual alignment, surprisal and novelty segmentation.
+Use `pyvidaesthetics.audio` for beat and phrase analysis and
+`pyvidaesthetics.exploration` for diverse sampling and repeatability scoring.
 
 ```sh
 pip install pyvidaesthetics
