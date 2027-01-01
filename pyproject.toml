@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pyvidaesthetics"
-version = "0.4.0"
+version = "0.5.0"
 description = "Perceptual video and audio metrics, flash analysis and novelty detection"
 readme = "README.md"
 license = "Apache-2.0"
@@ -65,3 +65,4 @@ max-line-length = 110
 [tool.pysayme.allow]
 "pyvidaesthetics/survival.py:_plane -> skimage.util:img_as_float32" = "extracts RGB luma and preserves input digital levels for SI and TI"
 "pyvidaesthetics/dynamics.py:_as_series -> skimage.util:img_as_float32" = "flattens time series, preserves integer sample units and rejects nonfinite or empty input"
+"pyvidaesthetics/audio.py:_mono -> skimage.util:img_as_float32" = "requires nonempty mono vectors and preserves amplitudes of integer samples and onset envelopes"
