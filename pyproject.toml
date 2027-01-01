@@ -10,7 +10,7 @@ readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE*"]
 requires-python = ">=3.12"
-dependencies = ["tqdm>=4.66", "gateburner>=0.5.0,<0.6", "numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.9", "scikit-image>=0.22"]
+dependencies = ["tqdm>=4.66", "gateburner>=0.5.0,<0.10", "numpy>=1.26", "scipy>=1.11", "opencv-python-headless>=4.9", "scikit-image>=0.22"]
 classifiers = ["Operating System :: POSIX :: Linux", "Topic :: Multimedia :: Video"]
 
 [project.urls]
