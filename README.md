@@ -5,9 +5,12 @@ flash screening, clip descriptors, spatial and temporal metrics, motion,
 colour difference, audio-visual alignment, surprisal and novelty segmentation.
 Use `pyvidaesthetics.audio` for beat and phrase analysis and
 `pyvidaesthetics.exploration` for diverse sampling and repeatability scoring.
+Generate seeded video with `stimulus.Stimulus`, evaluate changes with
+`matched` and `response`, and compare forecasts with `horizons`.
 
 ```sh
 pip install pyvidaesthetics
+pip install "pyvidaesthetics[forecast]"  # optional tree forecasts
 pyvidaesthetics score clip.mp4 --max-frames 120 --max-width 320
 pyvidaesthetics flash clip.mp4
 ```

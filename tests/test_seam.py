@@ -3,6 +3,7 @@
 import ast
 import pathlib
 import sys
+import tomllib
 
 import pytest
 
@@ -29,6 +30,8 @@ def imported_roots(path):
 def test_no_imports_outside_the_package_or_its_extra(path):
     """Only stdlib, the aesthetics dependencies and aesthetics itself may be imported."""
     for root in imported_roots(path):
+        if path.name == "horizons.py" and root == "sklearn":
+            continue
         assert root == "pyvidaesthetics" or root in ALLOWED_THIRD_PARTY or root in sys.stdlib_module_names
 
 
@@ -45,6 +48,8 @@ def test_only_the_shim_imports_the_filesystem(path):
 def test_public_api_is_importable_and_versioned():
     """Every re-exported name resolves and the analyzer version is a string."""
     assert isinstance(aesthetics.__version__, str)
+    project = tomllib.loads((PACKAGE.parent / "pyproject.toml").read_text(encoding="utf-8"))
+    assert aesthetics.__version__ == project["project"]["version"]
     for name in aesthetics.__all__:
         assert hasattr(aesthetics, name)
 
